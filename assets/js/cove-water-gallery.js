@@ -519,10 +519,10 @@
       return tex;
     });
 
-    const CARD_HEIGHT = 2.05;
-    const GAP = 0.44;
-    const S_AMPLITUDE = 0.82;
-    const S_FREQUENCY = 0.52;
+    const CARD_HEIGHT = 2.28;
+    const GAP = 0.42;
+    const S_AMPLITUDE = 0.72;
+    const S_FREQUENCY = 0.50;
 
     function getRibbonLayout() {
       let cursor = 0;
@@ -784,16 +784,16 @@
       { passive: false }
     );
 
-    let responsiveCamZ = 6.35;
+    let responsiveCamZ = 5.25;
     function resize() {
       const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       const w = stage.clientWidth || window.innerWidth;
-      const h = stage.clientHeight || 560;
+      const h = stage.clientHeight || 680;
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
       gl.viewport(0, 0, canvas.width, canvas.height);
       const aspect = w / Math.max(h, 1);
-      responsiveCamZ = aspect < 0.8 ? 8.6 : aspect < 1.4 ? 7.0 : 6.15;
+      responsiveCamZ = aspect < 0.8 ? 7.8 : aspect < 1.4 ? 6.0 : 5.2;
     }
     window.addEventListener('resize', resize);
     resize();
@@ -809,12 +809,24 @@
     }
 
     let startTime = null;
+    let lastFrameNow = null;
     function render(now) {
       requestAnimationFrame(render);
-      if (document.hidden || !isVisible) return;
+      if (document.hidden || !isVisible) {
+        lastFrameNow = now;
+        return;
+      }
 
       if (startTime === null) startTime = now;
+      const dt = lastFrameNow === null ? 0.016 : Math.min(0.05, Math.max(0.001, (now - lastFrameNow) * 0.001));
+      lastFrameNow = now;
       const timeSec = Math.max(0, (now - startTime) * 0.001);
+
+      // Smooth continuous auto-slide when not dragging or zoomed in (matches previous carousel glide!)
+      if (!isDragging && focusedIndex === null) {
+        targetIndex += dt * 0.22;
+        updateTitle(targetIndex);
+      }
 
       const ease = isDragging ? 0.22 : 0.085;
       currentIndex += (targetIndex - currentIndex) * ease;
@@ -830,7 +842,7 @@
       if (instantSpeed > rippleEnergy) {
         rippleEnergy += (instantSpeed - rippleEnergy) * 0.32;
       } else {
-        rippleEnergy = Math.max(0.14, rippleEnergy * 0.978);
+        rippleEnergy = Math.max(0.18, rippleEnergy * 0.978);
       }
 
       const targetGlobalFocus = focusedIndex !== null ? 1.0 : 0.0;
@@ -844,13 +856,14 @@
       gl.disable(gl.CULL_FACE);
 
       const stageW = stage.clientWidth || window.innerWidth;
-      const stageH = stage.clientHeight || 560;
+      const stageH = stage.clientHeight || 680;
       const screenAspect = canvas.width / Math.max(canvas.height, 1);
       const fov = Math.PI / 4;
       const projMatrix = perspective(fov, screenAspect, 0.1, 500.0);
 
-      const ribbonCamX = mouseX * 0.45;
-      const ribbonCamY = 1.98 - mouseY * 0.18;
+      // Rock-solid stable camera with very gentle parallax
+      const ribbonCamX = mouseX * 0.14;
+      const ribbonCamY = 1.98 - mouseY * 0.05;
       const ribbonCamZ = responsiveCamZ;
 
       const fullCamX = mouseX * 0.1;
