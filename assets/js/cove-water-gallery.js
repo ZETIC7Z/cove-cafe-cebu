@@ -9,6 +9,11 @@
 
   const TEAM_GALLERY_ITEMS = [
     {
+      title: 'Chef Reeves & Our Culinary Crew — Together Behind Every Dish',
+      url: './assets/images/cove/chef-crew-full.jpg',
+      aspect: 0.67,
+    },
+    {
       title: 'Chef Reeves — Founder & Executive Chef · Punta Princesa, Cebu',
       url: './assets/images/cove/chef-reeves.jpg',
       aspect: 0.67,

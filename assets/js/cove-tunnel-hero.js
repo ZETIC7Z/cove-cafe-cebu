@@ -1,7 +1,12 @@
 /* ============================================================================
-   Cove Cebu Cafe — 3D Scroll-Driven Radial Tunnel Hero + Floating Pill Nav
-   + Full-Site Right-Edge Precision Scroll Ruler + Smooth Black Veil Curtain
-   Ported verbatim from CodePen "3D Scroll-Driven Radial Tunnel (threejs)"
+   Cove Cebu Cafe — Master Motion & Production Engine
+   1. Full-Site Right-Edge Precision Scroll Ruler (110 Gaussian Ticks)
+   2. Global Anti-Copy & No-Highlight Protection (Form Inputs Preserved)
+   3. Kinetic Scroll-Reveal Typography & Section Motion (All 10 Pages)
+   4. Floating Pill Header + Mobile Drawer
+   5. Cinematic Smoke-Fade Preloader + Scattered-to-Center Logo Intro
+   6. 3D Scroll-Driven Radial Tunnel Hero + Synced Logo/Card Fold Timing
+   7. GSAP 3D Hardcover Award Book Hover Controller (Who We Are)
    ============================================================================ */
 (function () {
   'use strict';
@@ -20,7 +25,178 @@
   }
 
   // =========================================================================
-  // 1. FULL-SITE RIGHT-EDGE PRECISION SCROLL RULER (110 GAUSSIAN TICKS)
+  // 1. GLOBAL ANTI-COPY & NO-TEXT-SELECTION PROTECTION (FORM INPUTS SAFE)
+  // =========================================================================
+  function initAntiCopyProtection() {
+    function isEditable(el) {
+      if (!el || !el.tagName) return false;
+      const tag = el.tagName.toUpperCase();
+      return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || el.isContentEditable;
+    }
+
+    document.addEventListener('selectstart', (e) => {
+      if (!isEditable(e.target)) e.preventDefault();
+    });
+    document.addEventListener('copy', (e) => {
+      if (!isEditable(e.target)) e.preventDefault();
+    });
+    document.addEventListener('cut', (e) => {
+      if (!isEditable(e.target)) e.preventDefault();
+    });
+    document.addEventListener('dragstart', (e) => {
+      if (e.target && e.target.tagName === 'IMG') e.preventDefault();
+    });
+    document.addEventListener('contextmenu', (e) => {
+      if (!isEditable(e.target)) e.preventDefault();
+    });
+  }
+
+  // =========================================================================
+  // 2. KINETIC SCROLL-REVEAL TYPOGRAPHY & CONTENT MOTION (PLANE PROJECT STYLE)
+  // =========================================================================
+  function initKineticScrollReveal() {
+    const selectors = [
+      '.short-text-container .heading-2',
+      '.short-text-container .about-text',
+      '.cove-carousel-header .cove-eyebrow',
+      '.cove-carousel-header .cove-section-title',
+      '.cove-carousel-header .cove-section-sub',
+      '.cove-gallery-head .cove-eyebrow',
+      '.cove-gallery-head .cove-section-title',
+      '.cove-gallery-head .cove-gallery-sub',
+      '.cove-album-card',
+      '.cove-quote-eyebrow',
+      '.cove-quote-headline',
+      '.cove-quote-body',
+      '.cove-quote-author',
+      '.cove-minimap-eyebrow',
+      '.cove-minimap-title',
+      '.cove-minimap-desc',
+      '.cove-minimap-details',
+      '.cove-minimap-actions',
+      '.cove-award-book-slot',
+      '.reserve-2-text p',
+      '.cove-blog-card',
+    ];
+
+    const nodes = Array.from(document.querySelectorAll(selectors.join(',')));
+    if (!nodes.length) return;
+
+    nodes.forEach((el, idx) => {
+      el.classList.add('cove-reveal');
+      el.style.transitionDelay = ((idx % 4) * 0.065).toFixed(3) + 's';
+    });
+
+    if (!('IntersectionObserver' in window)) {
+      nodes.forEach((el) => el.classList.add('is-inview'));
+      return;
+    }
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-inview');
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+    );
+    nodes.forEach((el) => io.observe(el));
+  }
+
+  // =========================================================================
+  // 3. 3D GSAP HARDCOVER AWARD BOOK (filipz/pen/VYwqwXN STYLE)
+  // =========================================================================
+  function initAwardBooks() {
+    const books = document.querySelectorAll('.cove-3d-book-wrap');
+    if (!books.length) return;
+
+    books.forEach((wrap) => {
+      const book = wrap.querySelector('.cove-3d-book');
+      const cover = wrap.querySelector('.cove-book-front');
+      const shadow = wrap.querySelector('.cove-book-shadow');
+      if (!book) return;
+
+      const hasGsap = typeof window.gsap !== 'undefined';
+
+      function onEnter() {
+        if (hasGsap) {
+          window.gsap.to(book, {
+            rotationY: -28,
+            rotationX: 6,
+            z: 24,
+            scale: 1.05,
+            duration: 0.65,
+            ease: 'power3.out',
+            overwrite: 'auto',
+          });
+          if (cover) {
+            window.gsap.to(cover, {
+              rotationY: -10,
+              duration: 0.65,
+              ease: 'power3.out',
+              overwrite: 'auto',
+            });
+          }
+          if (shadow) {
+            window.gsap.to(shadow, {
+              scaleX: 1.12,
+              opacity: 0.82,
+              x: 10,
+              duration: 0.65,
+              ease: 'power3.out',
+              overwrite: 'auto',
+            });
+          }
+        } else {
+          wrap.classList.add('is-hovered');
+        }
+      }
+
+      function onLeave() {
+        if (hasGsap) {
+          window.gsap.to(book, {
+            rotationY: 0,
+            rotationX: 0,
+            z: 0,
+            scale: 1,
+            duration: 0.6,
+            ease: 'power3.out',
+            overwrite: 'auto',
+          });
+          if (cover) {
+            window.gsap.to(cover, {
+              rotationY: 0,
+              duration: 0.6,
+              ease: 'power3.out',
+              overwrite: 'auto',
+            });
+          }
+          if (shadow) {
+            window.gsap.to(shadow, {
+              scaleX: 1,
+              opacity: 0.55,
+              x: 0,
+              duration: 0.6,
+              ease: 'power3.out',
+              overwrite: 'auto',
+            });
+          }
+        } else {
+          wrap.classList.remove('is-hovered');
+        }
+      }
+
+      wrap.addEventListener('mouseenter', onEnter);
+      wrap.addEventListener('mouseleave', onLeave);
+      wrap.addEventListener('focus', onEnter);
+      wrap.addEventListener('blur', onLeave);
+    });
+  }
+
+  // =========================================================================
+  // 4. FULL-SITE RIGHT-EDGE PRECISION SCROLL RULER (110 GAUSSIAN TICKS)
   // =========================================================================
   function initScrollRuler() {
     if (document.getElementById('cove-scroll-ruler')) return;
@@ -41,7 +217,6 @@
     ruler.appendChild(frag);
     document.body.appendChild(ruler);
 
-    // Allow clicking/dragging the precision ruler to scrub the whole page
     let scrubbing = false;
     function scrubToClientY(clientY) {
       const ratio = clamp(clientY / Math.max(window.innerHeight, 1), 0, 1);
@@ -89,7 +264,7 @@
   }
 
   // =========================================================================
-  // 2. FLOATING PILL HEADER MOBILE DRAWER & SCROLL VISIBILITY (ALL PAGES)
+  // 5. FLOATING PILL HEADER MOBILE DRAWER & SCROLL VISIBILITY (ALL PAGES)
   // =========================================================================
   function initPillNav() {
     const navWrap = document.getElementById('cove-pill-nav-wrap');
@@ -110,7 +285,6 @@
       });
     }
 
-    // On subpages without the 3D tunnel track, show pill nav cleanly (hide gently on fast scroll down, reveal on scroll up)
     const hasTunnel = !!document.getElementById('cove-tunnel-track');
     if (!hasTunnel && navWrap) {
       let lastY = window.scrollY;
@@ -131,7 +305,48 @@
   }
 
   // =========================================================================
-  // 3. 3D SCROLL-DRIVEN RADIAL TUNNEL HERO (EXACT CODEPEN ENGINE)
+  // 6. CINEMATIC SMOKE-FADE PRELOADER + SCATTERED-TO-CENTER LOGO INTRO
+  // =========================================================================
+  function runHomeSmokePreloader(onReadyPromise) {
+    const curtain = document.getElementById('cove-intro-curtain');
+    const portalLogo = document.getElementById('cove-portal-center-logo');
+    if (!curtain || !portalLogo) return;
+
+    const pC = portalLogo.querySelector('.cove-intro-c');
+    const pWheel = portalLogo.querySelector('.cove-intro-wheel');
+    const pV = portalLogo.querySelector('.cove-intro-v');
+    const pE = portalLogo.querySelector('.cove-intro-e');
+    const pKicker = portalLogo.querySelector('.cove-portal-kicker');
+    const hasGsap = typeof window.gsap !== 'undefined';
+
+    // Elevate logo cleanly above the pitch-black preloader curtain so it never jumps when curtain fades!
+    portalLogo.classList.add('is-intro-stage');
+
+    if (hasGsap && pC && pWheel && pV && pE) {
+      const tl = window.gsap.timeline({ defaults: { ease: 'power3.out' } });
+      tl.fromTo(pC, { x: '-26vw', opacity: 0, scale: 0.82 }, { x: 0, opacity: 1, scale: 1, duration: 1.05 }, 0.08)
+        .fromTo(pWheel, { y: '-14vh', opacity: 0, scale: 0.55 }, { y: 0, opacity: 1, scale: 1, duration: 1.1, ease: 'back.out(1.25)' }, 0.14)
+        .fromTo(pV, { x: '20vw', opacity: 0, scale: 0.82 }, { x: 0, opacity: 1, scale: 1, duration: 1.05 }, 0.12)
+        .fromTo(pE, { x: '30vw', opacity: 0, scale: 0.82 }, { x: 0, opacity: 1, scale: 1, duration: 1.08 }, 0.16);
+      if (pKicker) {
+        tl.fromTo(pKicker, { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7 }, 0.72);
+      }
+    }
+
+    const minDisplayMs = new Promise((res) => setTimeout(res, 1180));
+    const maxTimeoutMs = new Promise((res) => setTimeout(res, 2400));
+
+    Promise.race([Promise.all([minDisplayMs, onReadyPromise]), maxTimeoutMs]).then(() => {
+      curtain.classList.add('is-smoke-fading');
+      setTimeout(() => {
+        portalLogo.classList.remove('is-intro-stage');
+        curtain.classList.add('is-gone');
+      }, 1150);
+    });
+  }
+
+  // =========================================================================
+  // 7. 3D SCROLL-DRIVEN RADIAL TUNNEL HERO (EXACT CODEPEN + SYNCED LOGO)
   // =========================================================================
   const CARD_VERTEX_SHADER = `
     varying vec2 vUv;
@@ -145,7 +360,6 @@
     }
   `;
 
-  // Exact 29-tap dithered radial dispersion + world-space circular aperture mask (zero banding)
   const CARD_FRAGMENT_SHADER = `
     uniform sampler2D uMap;
     uniform float uOpacity;
@@ -268,7 +482,6 @@
     }
   `;
 
-  // 16 Curated Cove Cebu Cafe Menu, Drink, Dessert, Bento & Catering Editorial Book Covers
   const COVE_BOOK_IMAGES = [
     './assets/images/cove/main-gourmet-humba.jpg',
     './assets/images/cove/hero-mango-shake.jpg',
@@ -289,143 +502,28 @@
   ];
 
   const COVE_ARTWORKS = [
-    {
-      mode: 'editorial-cream',
-      title: 'slow-braised',
-      subtitle: 'gourmet humba.',
-      bg: '#F4EFE6',
-      accent: '#181410',
-      imageIndex: 0,
-    },
-    {
-      mode: 'cove-cobalt',
-      title: 'COVE',
-      subtitle: 'MANGO SHAKE',
-      bg: '#164E63',
-      accent: '#FFFFFF',
-      imageIndex: 1,
-    },
-    {
-      mode: 'fullbleed-photo',
-      title: 'MOCHA',
-      subtitle: 'FRAPPEPINO',
-      bg: '#3E2723',
-      accent: '#FFFFFF',
-      imageIndex: 2,
-    },
-    {
-      mode: 'light-frame',
-      title: '01 / LUMPIA',
-      subtitle: '',
-      bg: '#F2ECE1',
-      accent: '#1C1917',
-      imageIndex: 3,
-    },
-    {
-      mode: 'terracotta-bold',
-      title: 'BENTO',
-      subtitle: '2026 EDITION',
-      bg: '#9A3412',
-      accent: '#FFF7ED',
-      imageIndex: 4,
-    },
-    {
-      mode: 'light-frame',
-      title: '02 / GRAZING',
-      subtitle: '',
-      bg: '#EDE9E0',
-      accent: '#18181B',
-      imageIndex: 5,
-    },
-    {
-      mode: 'fullbleed-photo',
-      title: 'FLOAT',
-      subtitle: '',
-      bg: '#FDE68A',
-      accent: '#FFFFFF',
-      imageIndex: 6,
-    },
-    {
-      mode: 'light-frame',
-      title: '03 / SALMON',
-      subtitle: '',
-      bg: '#E8EEF2',
-      accent: '#0F172A',
-      imageIndex: 7,
-    },
-    {
-      mode: 'cove-cobalt',
-      title: 'BREW',
-      subtitle: 'BARAKO COFFEE',
-      bg: '#1E3A5F',
-      accent: '#FFFFFF',
-      imageIndex: 8,
-    },
-    {
-      mode: 'fullbleed-photo',
-      title: 'SHRIMP',
-      subtitle: '',
-      bg: '#7C2D12',
-      accent: '#FFFFFF',
-      imageIndex: 9,
-    },
-    {
-      mode: 'light-frame',
-      title: '04 / PANDAN',
-      subtitle: '',
-      bg: '#ECFDF5',
-      accent: '#064E3B',
-      imageIndex: 10,
-    },
-    {
-      mode: 'editorial-cream',
-      title: 'bespoke catering',
-      subtitle: 'across cebu.',
-      bg: '#F5F0E6',
-      accent: '#181410',
-      imageIndex: 11,
-    },
-    {
-      mode: 'fullbleed-photo',
-      title: 'SUSHI',
-      subtitle: '',
-      bg: '#27272A',
-      accent: '#FFFFFF',
-      imageIndex: 12,
-    },
-    {
-      mode: 'light-frame',
-      title: '05 / SALAD',
-      subtitle: '',
-      bg: '#FEF9C3',
-      accent: '#1C1917',
-      imageIndex: 13,
-    },
-    {
-      mode: 'terracotta-bold',
-      title: 'FEAST',
-      subtitle: 'EVENT BUFFET',
-      bg: '#854D0E',
-      accent: '#FEFCE8',
-      imageIndex: 14,
-    },
-    {
-      mode: 'light-frame',
-      title: '06 / SWEETS',
-      subtitle: '',
-      bg: '#F3EFEA',
-      accent: '#18181B',
-      imageIndex: 15,
-    },
+    { mode: 'editorial-cream', title: 'slow-braised', subtitle: 'gourmet humba.', bg: '#F4EFE6', accent: '#181410', imageIndex: 0 },
+    { mode: 'cove-cobalt', title: 'COVE', subtitle: 'MANGO SHAKE', bg: '#164E63', accent: '#FFFFFF', imageIndex: 1 },
+    { mode: 'fullbleed-photo', title: 'MOCHA', subtitle: 'FRAPPEPINO', bg: '#3E2723', accent: '#FFFFFF', imageIndex: 2 },
+    { mode: 'light-frame', title: '01 / LUMPIA', subtitle: '', bg: '#F2ECE1', accent: '#1C1917', imageIndex: 3 },
+    { mode: 'terracotta-bold', title: 'BENTO', subtitle: '2026 EDITION', bg: '#9A3412', accent: '#FFF7ED', imageIndex: 4 },
+    { mode: 'light-frame', title: '02 / GRAZING', subtitle: '', bg: '#EDE9E0', accent: '#18181B', imageIndex: 5 },
+    { mode: 'fullbleed-photo', title: 'FLOAT', subtitle: '', bg: '#FDE68A', accent: '#FFFFFF', imageIndex: 6 },
+    { mode: 'light-frame', title: '03 / SALMON', subtitle: '', bg: '#E8EEF2', accent: '#0F172A', imageIndex: 7 },
+    { mode: 'cove-cobalt', title: 'BREW', subtitle: 'BARAKO COFFEE', bg: '#1E3A5F', accent: '#FFFFFF', imageIndex: 8 },
+    { mode: 'fullbleed-photo', title: 'SHRIMP', subtitle: '', bg: '#7C2D12', accent: '#FFFFFF', imageIndex: 9 },
+    { mode: 'light-frame', title: '04 / PANDAN', subtitle: '', bg: '#ECFDF5', accent: '#064E3B', imageIndex: 10 },
+    { mode: 'editorial-cream', title: 'bespoke catering', subtitle: 'across cebu.', bg: '#F5F0E6', accent: '#181410', imageIndex: 11 },
+    { mode: 'fullbleed-photo', title: 'SUSHI', subtitle: '', bg: '#27272A', accent: '#FFFFFF', imageIndex: 12 },
+    { mode: 'light-frame', title: '05 / SALAD', subtitle: '', bg: '#FEF9C3', accent: '#1C1917', imageIndex: 13 },
+    { mode: 'terracotta-bold', title: 'FEAST', subtitle: 'EVENT BUFFET', bg: '#854D0E', accent: '#FEFCE8', imageIndex: 14 },
+    { mode: 'light-frame', title: '06 / SWEETS', subtitle: '', bg: '#F3EFEA', accent: '#18181B', imageIndex: 15 },
   ];
 
   function drawCoverImage(ctx, img, x, y, w, h) {
     const imgRatio = img.width / img.height;
     const boxRatio = w / h;
-    let sx = 0;
-    let sy = 0;
-    let sw = img.width;
-    let sh = img.height;
+    let sx = 0, sy = 0, sw = img.width, sh = img.height;
     if (imgRatio > boxRatio) {
       sw = img.height * boxRatio;
       sx = (img.width - sw) * 0.5;
@@ -445,7 +543,6 @@
     if (spec.mode === 'editorial-cream') {
       ctx.fillStyle = spec.bg || '#F4EFE6';
       ctx.fillRect(0, 0, W, H);
-
       if (img && img.complete && img.naturalWidth > 0) {
         drawCoverImage(ctx, img, 0, H * 0.28, W, H * 0.72);
         const topFade = ctx.createLinearGradient(0, H * 0.26, 0, H * 0.45);
@@ -454,7 +551,6 @@
         ctx.fillStyle = topFade;
         ctx.fillRect(0, H * 0.26, W, H * 0.22);
       }
-
       ctx.fillStyle = '#141210';
       ctx.font = '600 40px Poppins, Inter, sans-serif';
       ctx.fillText(spec.title, 34, 80);
@@ -470,20 +566,17 @@
       }
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, W, H);
-
       if (img && img.complete && img.naturalWidth > 0) {
         ctx.save();
         ctx.globalAlpha = 0.92;
         drawCoverImage(ctx, img, 0, H * 0.28, W, H * 0.72);
         ctx.restore();
-
         const topTint = ctx.createLinearGradient(0, H * 0.24, 0, H * 0.44);
         topTint.addColorStop(0, spec.mode === 'cove-cobalt' ? '#0055D4' : '#9A4309');
         topTint.addColorStop(1, 'rgba(0,0,0,0)');
         ctx.fillStyle = topTint;
         ctx.fillRect(0, H * 0.24, W, H * 0.22);
       }
-
       ctx.fillStyle = '#FFFFFF';
       ctx.font = '700 132px Poppins, Inter, sans-serif';
       ctx.fillText(spec.title, 10, 146);
@@ -495,7 +588,6 @@
     } else if (spec.mode === 'light-frame') {
       ctx.fillStyle = spec.bg || '#F2ECE1';
       ctx.fillRect(0, 0, W, H);
-
       const pad = 26;
       if (img && img.complete && img.naturalWidth > 0) {
         drawCoverImage(ctx, img, pad, pad, W - pad * 2, H - pad * 2.8);
@@ -503,7 +595,6 @@
         ctx.fillStyle = '#CBD5E1';
         ctx.fillRect(pad, pad, W - pad * 2, H - pad * 2.8);
       }
-
       if (spec.title) {
         ctx.fillStyle = spec.accent || '#18181B';
         ctx.font = '600 24px Poppins, Inter, sans-serif';
@@ -515,7 +606,6 @@
       grad.addColorStop(1, '#09090B');
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, W, H);
-
       if (img && img.complete && img.naturalWidth > 0) {
         drawCoverImage(ctx, img, 0, 0, W, H);
         const topShade = ctx.createLinearGradient(0, 0, 0, H * 0.34);
@@ -529,7 +619,6 @@
         ctx.arc(W * (0.35 + (seed % 3) * 0.15), H * 0.48, 165, 0, Math.PI * 2);
         ctx.fill();
       }
-
       if (spec.title) {
         ctx.fillStyle = 'rgba(255,255,255,0.96)';
         ctx.font = '700 68px Poppins, Inter, sans-serif';
@@ -545,6 +634,7 @@
 
     const THREE = window.THREE;
     const heroOverlay = document.getElementById('cove-tunnel-hero-overlay');
+    const portalLogo = document.getElementById('cove-portal-center-logo');
     const voidEl = document.getElementById('cove-tunnel-void');
     const splitPanel = document.getElementById('cove-tunnel-split');
     const blackVeil = document.getElementById('cove-hero-black-veil');
@@ -568,17 +658,10 @@
       const baseZ = 8.6;
       camera.aspect = aspect;
       camera.fov = 42;
-      camera.position.set(
-        0,
-        0,
-        aspect < 1 ? baseZ / Math.max(aspect, 0.54) : baseZ
-      );
+      camera.position.set(0, 0, aspect < 1 ? baseZ / Math.max(aspect, 0.54) : baseZ);
       camera.updateProjectionMatrix();
 
-      visH =
-        2 *
-        camera.position.z *
-        Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5));
+      visH = 2 * camera.position.z * Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5));
       visW = visH * aspect;
     }
     updateCameraForAspect(width, height);
@@ -663,6 +746,12 @@
       canvasRecords.push({ offscreen, texture, spec, index: i });
     }
 
+    let loadedImgs = 0;
+    let resolveTexturesReady;
+    const texturesReadyPromise = new Promise((res) => {
+      resolveTexturesReady = res;
+    });
+
     COVE_BOOK_IMAGES.forEach((url, imgIdx) => {
       const img = new Image();
       img.onload = () => {
@@ -672,9 +761,18 @@
             rec.texture.needsUpdate = true;
           }
         });
+        loadedImgs++;
+        if (loadedImgs >= Math.min(8, COVE_BOOK_IMAGES.length)) resolveTexturesReady();
+      };
+      img.onerror = () => {
+        loadedImgs++;
+        if (loadedImgs >= Math.min(8, COVE_BOOK_IMAGES.length)) resolveTexturesReady();
       };
       img.src = url;
     });
+
+    // Trigger Cinematic Smoke-Fade Preloader + Scattered-to-Center Logo Intro
+    runHomeSmokePreloader(texturesReadyPromise);
 
     window.addEventListener('resize', () => {
       const w = host.clientWidth || window.innerWidth;
@@ -724,17 +822,14 @@
       else if (curY > lastScrollY + 4) scrolledUpBelowHero = false;
       lastScrollY = curY;
 
-      // 1. Update Top Floating Pill Nav: visible at top, softly covered as scrolling down, smoothly shows again when scrolling up
+      // 1. Floating Pill Nav Scroll Behavior
       if (navWrap) {
         if (rect.bottom > vh * 0.15) {
-          // Inside the 3D tunnel track: fade smoothly as user scrolls into tunnel, restore cleanly near top
-          const navAlpha = 1 - smoothstep(0.015, 0.13, smoothP);
+          const navAlpha = 1 - smoothstep(0.06, 0.22, smoothP);
           navWrap.style.opacity = navAlpha.toFixed(3);
-          navWrap.style.transform =
-            'translate3d(0,' + (-18 * (1 - navAlpha)).toFixed(2) + 'px,0)';
+          navWrap.style.transform = 'translate3d(0,' + (-18 * (1 - navAlpha)).toFixed(2) + 'px,0)';
           navWrap.style.pointerEvents = navAlpha > 0.15 ? 'auto' : 'none';
         } else {
-          // Below hero (What We Do & rest of site): smoothly cover when scrolling down, reveal when scrolling up
           const show = scrolledUpBelowHero ? 1 : 0;
           navWrap.style.opacity = String(show);
           navWrap.style.transform = show ? 'translate3d(0,0,0)' : 'translate3d(0,-20px,0)';
@@ -742,18 +837,27 @@
         }
       }
 
-      // Skip heavy WebGL work when tunnel is completely scrolled off-screen above viewport
       if (rect.bottom < -120) return;
 
-      // 2. Hero Typography + Center Portal Wooden Logo + Spinning Captain's Wheel
+      // 2. Synchronized Logo + Hero Typography Timing Matching Card Fold (m1: 0.09 -> 0.28)
+      // Folds smoothly inward with chromatic/soft-focus feel when cards fold down,
+      // and unfolds smoothly in exact lockstep when scrolling back up!
+      const cardFoldSync = easeInOutCubic(clamp((smoothP - 0.09) / 0.19, 0, 1));
+      const syncAlpha = 1 - cardFoldSync;
+      const syncScale = 1 - 0.18 * cardFoldSync;
+      const syncBlur = (cardFoldSync * 10).toFixed(2);
+
       if (heroOverlay) {
-        const hAlpha = 1 - smoothstep(0.02, 0.16, smoothP);
-        const hScale = 1 - 0.04 * smoothstep(0.02, 0.16, smoothP);
-        heroOverlay.style.opacity = hAlpha.toFixed(3);
-        heroOverlay.style.transform = 'scale(' + hScale.toFixed(4) + ')';
+        heroOverlay.style.opacity = syncAlpha.toFixed(3);
+        heroOverlay.style.transform = 'scale(' + (1 - 0.05 * cardFoldSync).toFixed(4) + ')';
+      }
+      if (portalLogo && !portalLogo.classList.contains('is-intro-stage')) {
+        portalLogo.style.opacity = syncAlpha.toFixed(3);
+        portalLogo.style.transform = 'translate(-50%, -50%) scale(' + syncScale.toFixed(4) + ')';
+        portalLogo.style.filter = cardFoldSync > 0.02 ? 'blur(' + syncBlur + 'px)' : 'none';
       }
       if (wheelImg) {
-        const wheelDeg = (elapsed * 18 + smoothP * 720) % 360;
+        const wheelDeg = (elapsed * 18 + smoothP * 760) % 360;
         wheelImg.style.transform = 'rotate(' + wheelDeg.toFixed(2) + 'deg)';
       }
 
@@ -770,9 +874,7 @@
         splitPanel.classList.toggle('is-revealed', smoothP >= 0.78);
       }
 
-      // 4. Smooth Scroll-Scrubbed Black Curtain Covering Top Page into "What We Do"
-      // Starts gradually covering with black as you approach the bottom of the tunnel track (0.87 -> 1.0)
-      // and smoothly reveals again when scrolling back up!
+      // 4. Smooth Scroll-Scrubbed Black Curtain Covering Top Page into What We Do
       if (blackVeil) {
         const veilProgress = smoothstep(0.87, 0.995, smoothP);
         blackVeil.style.opacity = veilProgress.toFixed(3);
@@ -816,17 +918,8 @@
           const radius = rStart + Math.pow(travel, 1.06) * (rEnd - rStart);
           const z = -0.5 + travel * 0.65;
 
-          tunnelPos.set(
-            Math.cos(orbitAngle) * radius,
-            Math.sin(orbitAngle) * radius,
-            z
-          );
-          tunnelEuler.set(
-            0.1 * (1.0 - travel),
-            0,
-            orbitAngle - Math.PI * 0.5,
-            'ZXY'
-          );
+          tunnelPos.set(Math.cos(orbitAngle) * radius, Math.sin(orbitAngle) * radius, z);
+          tunnelEuler.set(0.1 * (1.0 - travel), 0, orbitAngle - Math.PI * 0.5, 'ZXY');
           tunnelQuat.setFromEuler(tunnelEuler);
 
           const tScaleVal = tScaleBase * (0.94 + travel * 0.14);
@@ -858,11 +951,8 @@
         const rowDir = c.gridCol % 2 === 0 ? 1 : -1;
         const spanY = 8 * rowGap;
         const conveyorOffset = (elapsed * 0.13 * rowDir) % spanY;
-        const rawLocalY =
-          (3.5 - c.gridRow) * rowGap + (c.gridCol % 2) * 0.62 + conveyorOffset;
-        const wrappedLocalY =
-          ((((rawLocalY + spanY * 0.5) % spanY) + spanY) % spanY) -
-          spanY * 0.5;
+        const rawLocalY = (3.5 - c.gridRow) * rowGap + (c.gridCol % 2) * 0.62 + conveyorOffset;
+        const wrappedLocalY = ((((rawLocalY + spanY * 0.5) % spanY) + spanY) % spanY) - spanY * 0.5;
 
         gridPos.set(localX, wrappedLocalY, 0);
         gridPos.multiplyScalar(gridCardScale);
@@ -873,25 +963,16 @@
         gridQuat.copy(gridGroupQuat);
         gridScale.set(gridCardScale, gridCardScale, 1);
 
-        const m1 = easeInOutCubic(
-          clamp((smoothP - (0.12 + c.morphStagger)) / 0.22, 0, 1)
-        );
+        const m1 = easeInOutCubic(clamp((smoothP - (0.12 + c.morphStagger)) / 0.22, 0, 1));
         const cardStart = 0.62 + (c.unfurlRank / totalCards) * 0.11;
         const cardEnd = cardStart + 0.09;
-        const m2 = easeInOutCubic(
-          clamp((smoothP - cardStart) / (cardEnd - cardStart), 0, 1)
-        );
+        const m2 = easeInOutCubic(clamp((smoothP - cardStart) / (cardEnd - cardStart), 0, 1));
 
         c.mesh.position.copy(tunnelPos).lerp(ringPos, m1).lerp(gridPos, m2);
-        c.mesh.quaternion
-          .copy(tunnelQuat)
-          .slerp(ringQuat, m1)
-          .slerp(gridQuat, m2);
+        c.mesh.quaternion.copy(tunnelQuat).slerp(ringQuat, m1).slerp(gridQuat, m2);
         c.mesh.scale.copy(tunnelScale).lerp(ringScale, m1).lerp(gridScale, m2);
 
-        c.mesh.renderOrder = Math.round(
-          10000 - c.mesh.position.distanceToSquared(camera.position) * 10
-        );
+        c.mesh.renderOrder = Math.round(10000 - c.mesh.position.distanceToSquared(camera.position) * 10);
 
         const activeOpacity = THREE.MathUtils.lerp(
           THREE.MathUtils.lerp(tunnelAlpha, 1.0, smoothstep(0.1, 0.85, m1)),
@@ -900,16 +981,8 @@
         );
 
         c.material.uniforms.uOpacity.value = activeOpacity;
-        c.material.uniforms.uBlurStrength.value = THREE.MathUtils.lerp(
-          ringBlur,
-          0.0,
-          m2
-        );
-        c.material.uniforms.uChromatic.value = THREE.MathUtils.lerp(
-          ringChroma,
-          0.0,
-          m2
-        );
+        c.material.uniforms.uBlurStrength.value = THREE.MathUtils.lerp(ringBlur, 0.0, m2);
+        c.material.uniforms.uChromatic.value = THREE.MathUtils.lerp(ringChroma, 0.0, m2);
         c.material.uniforms.uPortalActive.value = portalActive;
         c.material.uniforms.uPortalRadius.value = portalRadius;
         c.material.uniforms.uRimWidth.value = rimWidth;
@@ -924,8 +997,11 @@
   }
 
   function boot() {
+    initAntiCopyProtection();
     initScrollRuler();
     initPillNav();
+    initKineticScrollReveal();
+    initAwardBooks();
     initRadialTunnelHero();
   }
 

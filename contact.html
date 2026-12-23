@@ -31,10 +31,82 @@ body {
   overflow-x: clip !important;
   scrollbar-width: none !important;
   -ms-overflow-style: none !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  -webkit-touch-callout: none !important;
+}
+body *,
+img {
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  -webkit-user-drag: none !important;
+}
+input,
+textarea,
+select,
+[contenteditable="true"] {
+  user-select: text !important;
+  -webkit-user-select: text !important;
 }
 html::-webkit-scrollbar,
 body::-webkit-scrollbar {
   display: none !important;
+}
+
+/* =========================================================================
+   Kinetic Scroll-Reveal Typography & Content Motion (Plane Project Style)
+   Works smoothly across Desktop, Tablet, iOS Safari & Android Chrome
+   ========================================================================= */
+.cove-reveal {
+  opacity: 0;
+  transform: translate3d(0, 32px, 0);
+  transition:
+    opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+.cove-reveal.is-inview {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .cove-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* =========================================================================
+   Cinematic Smoke-Fade Preloader Curtain (Home Load / Refresh)
+   ========================================================================= */
+.cove-intro-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 99990;
+  background: radial-gradient(circle at 50% 50%, #070708 0%, #000000 72%);
+  pointer-events: auto;
+  opacity: 1;
+  transform: scale(1);
+  filter: blur(0px);
+  transition:
+    opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1.25s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 1.15s ease;
+  will-change: opacity, transform, filter;
+}
+.cove-intro-curtain.is-smoke-fading {
+  opacity: 0;
+  transform: scale(1.16);
+  filter: blur(26px);
+  pointer-events: none;
+}
+.cove-intro-curtain.is-gone {
+  display: none !important;
+}
+.cove-portal-center-logo.is-intro-stage {
+  position: fixed !important;
+  z-index: 99995 !important;
 }
 
 /* =========================================================================
@@ -239,12 +311,19 @@ body::-webkit-scrollbar {
   }
 }
 
+/* Hide redundant old Webflow mobile bottom sticky button (we use CodePen Pill Nav + Drawer) */
+.menu-bottom-sticky {
+  display: none !important;
+}
+
 /* =========================================================================
    3D Scroll-Driven Radial Tunnel Hero (Exact CodePen + Wooden Logo Portal)
    ========================================================================= */
-@keyframes cove-marquee-word {
-  0% { transform: translate3d(0%, 0, 0); }
-  100% { transform: translate3d(-50%, 0, 0); }
+@keyframes cove-slot-roll {
+  0%, 24% { transform: translate3d(0, 0%, 0); }
+  32%, 56% { transform: translate3d(0, -33.333%, 0); }
+  64%, 88% { transform: translate3d(0, -66.666%, 0); }
+  96%, 100% { transform: translate3d(0, 0%, 0); }
 }
 .cove-tunnel-track {
   position: relative;
@@ -260,6 +339,7 @@ body::-webkit-scrollbar {
   position: sticky;
   top: 0;
   height: 100vh;
+  height: 100dvh;
   width: 100%;
   overflow: hidden;
   background: #0a0a0a;
@@ -290,12 +370,13 @@ body::-webkit-scrollbar {
   top: 12%;
   left: 4.5%;
   margin: 0;
-  font-size: clamp(2.25rem, 6vw, 5.2rem);
+  font-size: clamp(1.45rem, 3.5vw, 3.45rem);
   font-weight: 600;
   color: #f5f5f5;
-  letter-spacing: -0.04em;
-  line-height: 0.96;
-  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.72);
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  white-space: nowrap;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.78);
 }
 .cove-tunnel-h2 {
   position: absolute;
@@ -303,34 +384,41 @@ body::-webkit-scrollbar {
   right: 4.5%;
   margin: 0;
   text-align: right;
-  font-size: clamp(2.25rem, 6vw, 5.2rem);
+  font-size: clamp(1.45rem, 3.5vw, 3.45rem);
   font-weight: 600;
   color: #f5f5f5;
-  letter-spacing: -0.04em;
-  line-height: 0.96;
-  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.72);
-}
-.cove-tunnel-h1 span,
-.cove-tunnel-h2 > span {
-  display: block;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  white-space: nowrap;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.78);
 }
 .cove-tunnel-marquee-line {
   display: inline-flex !important;
   align-items: baseline;
   justify-content: flex-end;
+  white-space: nowrap;
 }
 .cove-marquee-window {
-  display: inline-block;
+  display: inline-flex;
+  flex-direction: column;
   overflow: hidden;
-  vertical-align: baseline;
-  width: 3.15ch;
+  height: 1.05em;
+  line-height: 1.05em;
+  vertical-align: bottom;
+  padding: 0 0.14ch;
   color: var(--cove-gold);
 }
 .cove-marquee-track {
-  display: inline-flex;
-  white-space: nowrap;
-  animation: cove-marquee-word 2.4s linear infinite;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  animation: cove-slot-roll 6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
   will-change: transform;
+}
+.cove-marquee-track > span {
+  display: block;
+  height: 1.05em;
+  line-height: 1.05em;
 }
 .cove-portal-center-logo {
   position: absolute;
@@ -352,12 +440,14 @@ body::-webkit-scrollbar {
 }
 .cove-portal-lockup img {
   display: block;
+  flex-shrink: 0;
   height: clamp(54px, 8.2vw, 122px);
   width: auto;
   object-fit: contain;
   filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.92));
 }
 .cove-portal-lockup .cove-portal-wheel {
+  flex-shrink: 0;
   height: clamp(72px, 11vw, 162px);
   width: clamp(72px, 11vw, 162px);
   will-change: transform;
@@ -366,8 +456,10 @@ body::-webkit-scrollbar {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
+  flex-shrink: 0;
 }
 .cove-portal-e-col .cove-portal-cafe {
+  flex-shrink: 0;
   height: clamp(20px, 3vw, 44px);
   margin-top: 3px;
 }
@@ -387,35 +479,357 @@ body::-webkit-scrollbar {
 }
 .cove-tunnel-cap-1 {
   position: absolute;
-  bottom: 11.5%;
-  left: 28%;
-  max-width: 265px;
+  bottom: 4.5%;
+  left: 4.5%;
+  max-width: 280px;
   margin: 0;
   font-size: 12.5px;
-  line-height: 1.48;
-  color: #d4d4d8;
-  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
+  line-height: 1.5;
+  color: #e4e4e7;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.96), 0 0 12px rgba(0, 0, 0, 0.85);
 }
 .cove-tunnel-cap-2 {
   position: absolute;
-  bottom: 5.5%;
-  left: 46%;
-  max-width: 255px;
+  bottom: 4.5%;
+  right: 4.5%;
+  max-width: 280px;
   margin: 0;
+  text-align: right;
   font-size: 12.5px;
-  line-height: 1.48;
-  color: #d4d4d8;
-  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
+  line-height: 1.5;
+  color: #e4e4e7;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.96), 0 0 12px rgba(0, 0, 0, 0.85);
 }
-.cove-tunnel-cap-3 {
+
+/* =========================================================================
+   Animated Mouse "Scroll down to explore" (codepen.io/hexagoncircle/pen/aZWOdE)
+   ========================================================================= */
+@keyframes coveMouseNudge {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(6px); }
+}
+@keyframes coveMouseDot {
+  0% { opacity: 1; transform: translate(-50%, 0); }
+  55% { opacity: 1; transform: translate(-50%, 16px); }
+  80% { opacity: 0; transform: translate(-50%, 19px); }
+  100% { opacity: 0; transform: translate(-50%, 0); }
+}
+@keyframes coveMouseBorderGlow {
+  0%, 100% { background-position: 0% 100%; }
+  50% { background-position: 0% 0%; }
+}
+@keyframes coveScrollTextWave {
+  0%, 100% { opacity: 0.48; }
+  50% { opacity: 0.96; }
+}
+.cove-mouse-cue {
   position: absolute;
-  bottom: 2.2%;
-  left: 62%;
-  margin: 0;
+  left: 50%;
+  bottom: 6.5%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 13px;
+  pointer-events: none;
+  z-index: 34;
+}
+.cove-mouse-shell {
+  position: relative;
+  width: 28px;
+  height: 46px;
+  border-radius: 20px;
+  padding: 2px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.28) 48%, #ffffff 50%, #ffffff 100%);
+  background-size: 100% 210%;
+  animation: coveMouseNudge 2.4s ease-in-out infinite, coveMouseBorderGlow 2.4s ease-in-out infinite;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+}
+.cove-mouse-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 18px;
+  background: rgba(10, 10, 12, 0.92);
+}
+.cove-mouse-dot {
+  position: absolute;
+  top: 9px;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #ffffff;
+  animation: coveMouseDot 2.4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+.cove-mouse-label {
+  font-family: 'Poppins', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.42em;
+  color: rgba(255, 255, 255, 0.78);
+  text-transform: none;
+  white-space: nowrap;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.95);
+  animation: coveScrollTextWave 2.4s ease-in-out infinite;
+}
+
+/* =========================================================================
+   3D GSAP Hardcover Restaurant Guru Award Book (codepen.io/filipz/pen/VYwqwXN)
+   ========================================================================= */
+.cove-who-panel {
+  position: relative !important;
+}
+.cove-award-book-slot {
+  position: absolute;
+  top: 28px;
+  right: 32px;
+  z-index: 8;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.cove-3d-book-wrap {
+  perspective: 1200px;
+  cursor: pointer;
+  outline: none;
+  padding: 6px;
+}
+.cove-3d-book {
+  position: relative;
+  width: clamp(134px, 11.5vw, 174px);
+  aspect-ratio: 3 / 4;
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.cove-3d-book-wrap.is-hovered .cove-3d-book {
+  transform: rotateY(-28deg) rotateX(6deg) translateZ(20px) scale(1.04);
+}
+.cove-book-front {
+  position: absolute;
+  inset: 0;
+  border-radius: 3px 9px 9px 3px;
+  overflow: hidden;
+  background: #ffffff;
+  transform-origin: left center;
+  transform: translateZ(11px);
+  box-shadow:
+    inset 4px 0 10px rgba(0, 0, 0, 0.22),
+    0 14px 32px rgba(0, 0, 0, 0.62);
+  backface-visibility: hidden;
+}
+.cove-book-front img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  background: #ffffff;
+  padding: 4px;
+  box-sizing: border-box;
+}
+.cove-book-front::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.32) 0%,
+    rgba(255, 255, 255, 0.25) 3.5%,
+    rgba(0, 0, 0, 0.1) 7%,
+    rgba(255, 255, 255, 0.08) 12%,
+    rgba(255, 255, 255, 0) 24%,
+    rgba(255, 255, 255, 0.14) 76%,
+    rgba(0, 0, 0, 0.14) 100%
+  );
+  pointer-events: none;
+}
+.cove-book-spine {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 22px;
+  height: 100%;
+  background: linear-gradient(90deg, #b91c1c 0%, #dc2626 45%, #7f1d1d 100%);
+  transform-origin: left center;
+  transform: rotateY(-90deg) translateX(-11px);
+  border-radius: 3px 0 0 3px;
+}
+.cove-book-pages {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  right: 0;
+  width: 20px;
+  background: repeating-linear-gradient(
+    90deg,
+    #f5f2eb 0px,
+    #f5f2eb 2px,
+    #ddd6c7 2px,
+    #ddd6c7 3px
+  );
+  transform-origin: right center;
+  transform: rotateY(90deg) translateX(10px);
+  border-radius: 0 2px 2px 0;
+}
+.cove-book-back {
+  position: absolute;
+  inset: 0;
+  border-radius: 3px 9px 9px 3px;
+  background: linear-gradient(135deg, #1b1d22 0%, #0d0f13 100%);
+  transform: translateZ(-11px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+.cove-book-shadow {
+  width: 82%;
+  height: 14px;
+  margin-top: 8px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0) 74%);
+  filter: blur(4px);
+  opacity: 0.55;
+  pointer-events: none;
+}
+.cove-book-caption {
+  font-family: 'Poppins', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--cove-gold);
+  opacity: 0.88;
+  text-align: center;
+}
+
+/* =========================================================================
+   Inspiring Chef & Crew Quote Section (Replaces Old #contact Across All Pages)
+   ========================================================================= */
+.cove-quote-wrap {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+  max-width: 560px;
+  padding: 24px 8px;
+  text-transform: none;
+}
+.cove-quote-eyebrow {
+  font-family: 'Poppins', sans-serif;
   font-size: 11.5px;
-  line-height: 1.45;
-  color: #8e8e93;
-  letter-spacing: 0.02em;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--cove-gold);
+}
+.cove-quote-headline {
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(1.85rem, 3.2vw, 3rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  margin: 0;
+  text-transform: none;
+}
+.cove-quote-body {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-size: clamp(1.08rem, 1.5vw, 1.42rem);
+  line-height: 1.68;
+  color: rgba(255, 255, 255, 0.88);
+  margin: 0;
+  padding-left: 20px;
+  border-left: 2.5px solid var(--cove-gold);
+  text-transform: none;
+}
+.cove-quote-author {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-top: 4px;
+}
+.cove-quote-author strong {
+  font-family: 'Poppins', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: 0.04em;
+}
+.cove-quote-author span {
+  font-family: 'Poppins', sans-serif;
+  font-size: 12.5px;
+  color: var(--cove-gold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.long-image.contact.cove-crew-frame {
+  background: #0c0e12 !important;
+  padding: 76px 14px 16px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+.long-image.contact.cove-crew-frame img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  border-radius: 16px;
+}
+
+/* Mobile Responsive Animations & Clean Stack (No Desktop-Mode Required!) */
+@media screen and (max-width: 991px) {
+  .long-image.white-border.right,
+  .long-image.white-border.left {
+    transform: none !important;
+  }
+  .short-text-container {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 18px 20px !important;
+    box-sizing: border-box !important;
+  }
+  .about-text {
+    width: auto !important;
+    max-width: 100% !important;
+    font-size: 16px !important;
+    line-height: 1.62 !important;
+    box-sizing: border-box !important;
+    overflow-wrap: break-word !important;
+  }
+  .cove-portal-lockup {
+    gap: 4px;
+  }
+  .cove-portal-lockup img {
+    height: clamp(36px, 11vw, 54px);
+  }
+  .cove-portal-lockup .cove-portal-wheel {
+    height: clamp(48px, 14.5vw, 72px);
+    width: clamp(48px, 14.5vw, 72px);
+  }
+  .cove-portal-e-col .cove-portal-cafe {
+    height: clamp(14px, 4.2vw, 22px);
+    display: block !important;
+  }
+  .cove-award-book-slot {
+    position: relative;
+    top: auto;
+    right: auto;
+    margin: 22px 0 6px;
+    align-self: flex-start;
+  }
+  .cove-tunnel-cap-1,
+  .cove-tunnel-cap-2 {
+    display: none;
+  }
+  .cove-mouse-cue {
+    bottom: 7%;
+  }
+  .cove-mouse-label {
+    font-size: 10px;
+    letter-spacing: 0.32em;
+  }
 }
 .cove-tunnel-split {
   position: absolute;
@@ -1225,22 +1639,29 @@ nav.nav-container {
    ========================================================================= */
 .cove-map-section {
   background: #06090c;
-  padding: 88px 4vw;
+  padding: 52px 2.2vw 72px;
   position: relative;
   z-index: 3;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 .cove-minimap-card {
-  max-width: 1220px;
+  width: 100%;
+  max-width: 100%;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: 1fr 1.15fr;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 20px;
+  grid-template-columns: 0.85fr 1.45fr;
+  min-height: 520px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 24px;
   overflow: hidden;
   background: #090d11;
 }
-@media (max-width: 900px) { .cove-minimap-card { grid-template-columns: 1fr; } }
+@media (max-width: 900px) {
+  .cove-minimap-card {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+}
 .cove-minimap-info {
   padding: 42px 40px;
   display: flex;
@@ -1284,9 +1705,10 @@ nav.nav-container {
 .cove-minimap-actions { display: flex; flex-direction: column; gap: 10px; max-width: 310px; }
 .cove-map-btn-primary {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  padding: 13px 20px; background: var(--cove-gold); color: #0a0806;
-  font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
-  text-decoration: none; border-radius: 6px; transition: opacity 0.2s ease, transform 0.2s ease;
+  padding: 13px 22px; background: var(--cove-gold); color: #0a0806;
+  font-size: 12.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+  text-decoration: none; border-radius: 8px; white-space: nowrap;
+  transition: opacity 0.2s ease, transform 0.2s ease;
 }
 .cove-map-btn-primary:hover { opacity: 0.92; transform: translateY(-1px); }
 .cove-map-btn-secondary {
@@ -1429,20 +1851,17 @@ a.w-webflow-badge,
   <a href="./reserve.html">Book Catering →</a>
 </div><div class="menu-bottom-sticky"><div class="wrapper"><a href="./menu.html" class="button btn-medium btn-fill-yellow w-button">MENU</a></div></div><div id="contact" data-w-id="fd8b1044-26f5-24d6-64c3-568bdcbb7366" class="sticky section full-height wf-section"><div class="container-full-width border">
   <div class="flex-frame reverse">
-    <div class="long-image contact border right">
-      <img loading="lazy" src="./assets/images/cove/contact-catering.jpg" alt="Cove Cebu Cafe by Chef Reeves Gourmet Catering Spread" class="cover-image contact">
+    <div class="long-image contact cove-crew-frame border right">
+      <img loading="lazy" decoding="async" src="./assets/images/cove/chef-crew-full.jpg" alt="Chef Reeves and the Cove Cebu Cafe Culinary Crew" class="cover-image contact">
     </div>
     <div class="short-text-container">
-      <div class="contact-contents">
-        <h2 class="heading-2 contact">Contact</h2>
-        <h5 class="contact-info">Tres de Abril Street, Punta Princesa, Cebu City, 6000</h5>
-        <p class="contact-info"><a href="mailto:covecafee@gmail.com" style="color:inherit;text-decoration:none;">covecafee@gmail.com</a></p>
-        <p class="contact-info">Advance Orders: 24 to 48 Hours Bulk · 12 Hours Same Day</p>
-        <p class="contact-info"><a href="tel:09771676731" style="color:inherit;text-decoration:none;">0977 167 6731</a></p>
-        <div class="socials-wrapper" aria-label="Cove Cebu Cafe Social Links">
-          <a href="mailto:covecafee@gmail.com" class="social-link w-inline-block" aria-label="Email Cove Cebu Cafe via Gmail" title="covecafee@gmail.com"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z" stroke="#ffffff" stroke-width="1.9"></path><path d="m3 7 9 6 9-6" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
-          <a href="https://www.instagram.com/covecafecebu/" target="_blank" rel="noopener noreferrer" class="social-link w-inline-block" aria-label="Cove Cebu Cafe on Instagram" title="Instagram @covecafecebu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" stroke="#ffffff" stroke-width="1.9"></rect><circle cx="12" cy="12" r="4" stroke="#ffffff" stroke-width="1.9"></circle><circle cx="17.5" cy="6.5" r="1.2" fill="#ffffff"></circle></svg></a>
-          <a href="https://www.facebook.com/CoveCafeCebu" target="_blank" rel="noopener noreferrer" class="social-link w-inline-block" aria-label="Cove Cebu Cafe on Facebook" title="Facebook CoveCafeCebu"><svg width="20" height="20" viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-5 2.2-5 5v2H6v4h3v5h4v-5h3.2l.8-4H13V9c0-.6.4-1 1-1Z"></path></svg></a>
+      <div class="cove-quote-wrap">
+        <div class="cove-quote-eyebrow">Behind Every Plate</div>
+        <h2 class="cove-quote-headline">Built Together,<br>Served with Heart.</h2>
+        <blockquote class="cove-quote-body">“No chef reaches this far alone. Every gourmet dish we plate, every Bento Box we pack, and every Cebu celebration we cater is made possible by the dedication, craft, and heart of this entire kitchen family.”</blockquote>
+        <div class="cove-quote-author">
+          <strong>— Chef Reeves</strong>
+          <span>Founder &amp; Executive Chef · Cove Cebu Cafe</span>
         </div>
       </div>
     </div>
@@ -1450,7 +1869,7 @@ a.w-webflow-badge,
 </div></div><section id="location-map" class="cove-map-section">
   <div class="cove-minimap-card">
     <div class="cove-minimap-info">
-      <div class="cove-minimap-eyebrow">📍 Kitchen Location &amp; Delivery Hub</div>
+      <div class="cove-minimap-eyebrow">📍 Contact &amp; Location</div>
       <h3 class="cove-minimap-title">Find Us in Punta Princesa, Cebu City</h3>
       <p class="cove-minimap-desc">Located along Tres de Abril Street in Punta Princesa, Cebu City. We prepare fresh gourmet dishes, 2026 Bento Box meals, party food trays, and full event buffets delivered straight across Metro Cebu.</p>
       <div class="cove-minimap-details">
@@ -1460,7 +1879,7 @@ a.w-webflow-badge,
         <div><strong>Contact:</strong> <span>0977 167 6731 · covecafee@gmail.com</span></div>
       </div>
       <div class="cove-minimap-actions">
-        <a href="https://www.google.com/maps/search/?api=1&amp;query=Tres+de+Abril+Street+Punta+Princesa+Cebu+City+6000+Philippines" target="_blank" rel="noopener noreferrer" class="cove-map-btn-primary">🧭 Get Directions on Google Maps</a>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Tres+de+Abril+Street+Punta+Princesa+Cebu+City+6000+Philippines" target="_blank" rel="noopener noreferrer" class="cove-map-btn-primary">🧭 Get Directions</a>
         <a href="tel:09771676731" class="cove-map-btn-secondary">📞 Call or SMS 0977 167 6731</a>
       </div>
     </div>
