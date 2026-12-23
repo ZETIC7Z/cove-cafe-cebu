@@ -7,24 +7,26 @@
   <meta name="description" content="Browse Cove Cebu Cafe Mains, Sides, Desserts, Salads, and Drinks.">
   <meta property="og:title" content="Menu Categories — Cove Cebu Cafe by Chef Reeves">
   <meta property="og:description" content="Browse Cove Cebu Cafe Mains, Sides, Desserts, Salads, and Drinks.">
-  <meta property="og:image" content="./assets/images/cove/og-cove-cafe-cebu.jpg?v=oak2">
+  <meta property="og:image" content="./assets/images/cove/og-cove-cafe-cebu.jpg?v=mint1">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Cove Cebu Cafe">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Menu Categories — Cove Cebu Cafe by Chef Reeves">
   <meta name="twitter:description" content="Browse Cove Cebu Cafe Mains, Sides, Desserts, Salads, and Drinks.">
-  <meta name="twitter:image" content="./assets/images/cove/og-cove-cafe-cebu.jpg?v=oak2">
-  <link rel="icon" href="./favicon.ico?v=oak2" sizes="any">
-  <link rel="shortcut icon" href="./favicon.ico?v=oak2" type="image/x-icon">
-  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/cove/favicon-32.png?v=oak2">
-  <link rel="apple-touch-icon" href="./assets/images/cove/apple-touch-icon.png?v=oak2">
+  <meta name="twitter:image" content="./assets/images/cove/og-cove-cafe-cebu.jpg?v=mint1">
+  <link rel="icon" href="./favicon.ico?v=mint1" sizes="any">
+  <link rel="shortcut icon" href="./favicon.ico?v=mint1" type="image/x-icon">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/cove/favicon-32.png?v=mint1">
+  <link rel="apple-touch-icon" href="./assets/images/cove/apple-touch-icon.png?v=mint1">
   <style data-cove-brand="true">
 /* =========================================================================
    Cove Cebu Cafe — Non-Destructive Brand, Motion & Editorial System
    ========================================================================= */
 :root {
-  --cove-wood: #c89358;
-  --cove-gold: #e6c28c;
+  --cove-wood: #2baec0;
+  --cove-gold: #56d4e4;
+  --cove-mint: #46c5d6;
+  --cove-mint-light: #7ce2ee;
   --cove-ink: #050608;
   --cove-surface: #0b0d11;
   --cove-border: rgba(255, 255, 255, 0.14);
@@ -58,25 +60,29 @@ body::-webkit-scrollbar {
 }
 
 /* =========================================================================
-   Kinetic Scroll-Reveal Typography & Content Motion (Plane Project Style)
-   Works smoothly across Desktop, Tablet, iOS Safari & Android Chrome
+   Lazy-Framer Cinema-Grade Scroll-Reveal Motion (Cebu Flight 3D Style)
+   Unhurried 1.15s deceleration with soft blur-to-sharp entrance on all devices
    ========================================================================= */
 .cove-reveal {
   opacity: 0;
-  transform: translate3d(0, 32px, 0);
+  transform: translate3d(0, 44px, 0) scale(0.985);
+  filter: blur(6px);
   transition:
-    opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: opacity, transform;
+    opacity 1.15s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 1.15s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 1.15s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform, filter;
 }
 .cove-reveal.is-inview {
   opacity: 1;
-  transform: translate3d(0, 0, 0);
+  transform: translate3d(0, 0, 0) scale(1);
+  filter: blur(0px);
 }
 @media (prefers-reduced-motion: reduce) {
   .cove-reveal {
     opacity: 1;
     transform: none;
+    filter: none;
     transition: none;
   }
 }
@@ -167,18 +173,18 @@ body::-webkit-scrollbar {
   pointer-events: auto;
   width: 100%;
   max-width: 1160px;
-  height: 50px;
+  height: 54px;
   border-radius: 999px;
   padding: 0 7px 0 18px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  background: rgba(18, 18, 20, 0.78);
+  background: rgba(12, 16, 20, 0.82);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 10px 34px rgba(0, 0, 0, 0.48);
+  border: 1px solid rgba(70, 197, 214, 0.22);
+  box-shadow: 0 10px 34px rgba(0, 0, 0, 0.52);
   font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
   text-transform: none;
   font-size: 14px;
@@ -188,16 +194,17 @@ body::-webkit-scrollbar {
 .cove-pill-brand {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
+  gap: 10px;
   text-decoration: none;
   flex-shrink: 0;
 }
 .cove-pill-brand img {
-  height: 30px;
+  height: 40px;
   width: auto;
-  max-width: 126px;
+  max-width: 56px;
   object-fit: contain;
   display: block;
+  filter: drop-shadow(0 2px 10px rgba(70, 197, 214, 0.35));
 }
 .cove-pill-links {
   display: flex;
@@ -227,20 +234,21 @@ body::-webkit-scrollbar {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  padding: 10px 18px;
+  padding: 11px 20px;
   border-radius: 999px;
-  background: #ffffff;
-  color: #0a0a0a !important;
+  background: var(--cove-mint);
+  color: #031518 !important;
   font-size: 12.5px;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.01em;
   text-decoration: none;
   white-space: nowrap;
-  transition: background 0.2s ease, transform 0.2s ease;
+  transition: background 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
 }
 .cove-pill-cta:hover {
-  background: #e5e5e5;
+  background: var(--cove-mint-light);
   transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(70, 197, 214, 0.35);
 }
 .cove-pill-burger {
   display: none;
@@ -331,7 +339,7 @@ body::-webkit-scrollbar {
 }
 .cove-tunnel-track {
   position: relative;
-  height: 520vh;
+  height: 640vh;
   width: 100%;
   background: #0a0a0a;
   user-select: none;
@@ -426,62 +434,53 @@ body::-webkit-scrollbar {
 }
 .cove-portal-center-logo {
   position: absolute;
-  top: 50%;
+  top: 49%;
   left: 50%;
   transform: translate(-50%, -50%);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 0;
   z-index: 32;
 }
-.cove-portal-lockup {
+.cove-mint-emblem-wrap {
+  position: relative;
+  width: clamp(208px, 23.5vw, 336px);
+  height: clamp(208px, 23.5vw, 336px);
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: clamp(3px, 0.45vw, 8px);
 }
-.cove-portal-lockup img {
-  display: block;
-  flex-shrink: 0;
-  height: clamp(54px, 8.2vw, 122px);
-  width: auto;
-  object-fit: contain;
-  filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.92));
-}
-.cove-portal-lockup .cove-portal-wheel {
-  flex-shrink: 0;
-  height: clamp(72px, 11vw, 162px);
-  width: clamp(72px, 11vw, 162px);
-  will-change: transform;
-}
-.cove-portal-e-col {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-.cove-portal-e-col .cove-portal-cafe {
+.cove-mint-ring-img {
   position: absolute;
-  top: 100%;
-  right: 0;
-  flex-shrink: 0;
-  height: clamp(20px, 3vw, 44px);
-  margin-top: clamp(4px, 0.6vw, 10px);
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  will-change: transform;
+  filter: drop-shadow(0 14px 36px rgba(70, 197, 214, 0.34));
+}
+.cove-mint-disc-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  z-index: 2;
+  filter: drop-shadow(0 8px 22px rgba(0, 0, 0, 0.45));
 }
 .cove-portal-kicker {
-  margin-top: clamp(26px, 3.6vw, 54px);
+  margin-top: clamp(14px, 1.8vw, 24px);
   display: flex;
   align-items: center;
   justify-content: center;
 }
 .cove-chef-sig-img {
   display: block;
-  height: clamp(34px, 4.6vw, 66px);
+  height: clamp(34px, 4.4vw, 62px);
   width: auto;
-  max-width: min(360px, 72vw);
+  max-width: min(340px, 72vw);
   object-fit: contain;
   filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.9));
 }
@@ -856,19 +855,31 @@ body::-webkit-scrollbar {
   right: 0;
   width: 50%;
   height: 100%;
-  padding: 0 6vw;
+  padding: 0 5.5vw;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  background: #0b0b0c;
+  background: linear-gradient(180deg, #080b0e 0%, #0b1014 100%);
+  border-left: 1px solid rgba(70, 197, 214, 0.14);
   z-index: 35;
   opacity: 0;
   pointer-events: none;
   box-sizing: border-box;
 }
+.cove-split-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--cove-gold);
+  margin-bottom: 16px;
+}
 .cove-split-headline {
   margin: 0;
-  font-size: clamp(2.4rem, 4.9vw, 4.6rem);
+  font-size: clamp(2.4rem, 4.8vw, 4.5rem);
   font-weight: 600;
   color: #f5f5f5;
   letter-spacing: -0.04em;
@@ -878,45 +889,176 @@ body::-webkit-scrollbar {
   display: block;
 }
 .cove-split-subs {
-  margin-top: 28px;
+  margin-top: 24px;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 24px;
-  max-width: 460px;
+  gap: 22px;
+  max-width: 500px;
 }
 .cove-split-sub-left {
   margin: 0;
   font-size: 13.5px;
-  line-height: 1.5;
+  line-height: 1.55;
   font-weight: 500;
   color: #e4e4e7;
 }
 .cove-split-sub-right {
-  margin: 34px 0 0;
+  margin: 18px 0 0;
   font-size: 13.5px;
-  line-height: 1.5;
+  line-height: 1.55;
   color: #a1a1aa;
 }
+.cove-split-highlights {
+  margin-top: 26px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  max-width: 520px;
+}
+.cove-split-stat {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(70, 197, 214, 0.06);
+  border: 1px solid rgba(70, 197, 214, 0.2);
+}
+.cove-split-stat strong {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--cove-mint-light);
+  margin-bottom: 4px;
+}
+.cove-split-stat span {
+  display: block;
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.72);
+}
 .cove-split-cta-wrap {
-  margin-top: 40px;
+  margin-top: 30px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
 }
 .cove-split-cta {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  padding: 13px 26px;
+  padding: 14px 28px;
   border-radius: 999px;
-  background: #ffffff;
-  color: #0a0a0a !important;
+  background: var(--cove-mint);
+  color: #031518 !important;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 700;
   text-decoration: none;
   letter-spacing: 0.01em;
-  transition: background 0.22s ease, transform 0.22s ease;
+  box-shadow: 0 8px 26px rgba(70, 197, 214, 0.28);
+  transition: background 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
 }
 .cove-split-cta:hover {
-  background: #e4e4e7;
+  background: var(--cove-mint-light);
   transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(70, 197, 214, 0.42);
+}
+.cove-split-cta-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 22px;
+  border-radius: 999px;
+  border: 1px solid rgba(70, 197, 214, 0.38);
+  background: transparent;
+  color: #ffffff !important;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.22s ease, background 0.22s ease;
+}
+.cove-split-cta-ghost:hover {
+  border-color: var(--cove-mint-light);
+  background: rgba(70, 197, 214, 0.1);
+}
+.cove-split-detent-hint {
+  margin-top: 22px;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(124, 226, 238, 0.72);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+.cove-split-detent-hint.is-active {
+  opacity: 1;
+  transform: translateY(0);
+}
+/* Animated Catering Promo Block (Replaces FOLLOW + Yellow Social Pill on Home) */
+.cove-catering-promo-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 18px;
+  max-width: 540px;
+  padding: 28px 10px;
+  text-transform: none;
+}
+.cove-promo-eyebrow {
+  font-family: 'Poppins', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--cove-gold);
+}
+.cove-promo-headline {
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(2rem, 3.8vw, 3.6rem);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+  margin: 0;
+}
+.cove-promo-headline em {
+  font-style: normal;
+  color: var(--cove-gold);
+}
+.cove-promo-desc {
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(0.95rem, 1.25vw, 1.15rem);
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.8);
+  margin: 0;
+}
+.cove-promo-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 6px;
+  padding: 15px 30px;
+  border-radius: 999px;
+  background: var(--cove-mint);
+  color: #031518 !important;
+  font-family: 'Poppins', sans-serif;
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  box-shadow: 0 10px 30px rgba(70, 197, 214, 0.3);
+  transition: background 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+}
+.cove-promo-cta:hover {
+  background: var(--cove-mint-light);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 36px rgba(70, 197, 214, 0.45);
+}
+.cove-star-svg {
+  width: 22px;
+  height: 22px;
+  display: inline-block;
+  flex-shrink: 0;
 }
 /* Smooth Scroll-Scrubbed Black Curtain Covering Top Page Before "What We Do" */
 .cove-hero-black-veil {
@@ -1039,7 +1181,7 @@ body::-webkit-scrollbar {
   transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
 .cove-water-nav:hover {
-  background: rgba(230, 194, 140, 0.22);
+  background: rgba(86, 212, 228, 0.22);
   border-color: var(--cove-gold);
 }
 .cove-water-prev { left: 24px; }
@@ -1068,10 +1210,17 @@ body::-webkit-scrollbar {
   font-size: 11px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: rgba(230, 194, 140, 0.82);
+  color: rgba(86, 212, 228, 0.82);
   text-shadow: 0 1px 10px rgba(4, 10, 20, 0.85);
 }
 
+/* Official Mint-Blue Overrides for all legacy yellow/brown Webflow accents */
+.button.btn-fill-yellow, .btn-fill-yellow { background-color: #46c5d6 !important; color: #031518 !important; border-color: #46c5d6 !important; }
+.follow-socials-container, .submit-container, .decorative-button { background-color: #46c5d6 !important; }
+.star { filter: none; }
+.cove-split-cta-ghost { display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; border-radius: 999px; border: 1px solid rgba(70,197,214,0.38); color: #fff !important; font-size: 13.5px; font-weight: 600; text-decoration: none; transition: border-color .22s ease, background .22s ease; }
+.cove-split-cta-ghost:hover { border-color: #7ce2ee; background: rgba(70,197,214,0.1); }
+.cove-mouse-cue { bottom: 5.5% !important; }
 /* Header Wooden Logo — Keep Header Transparent & Identical to Original */
 nav.nav-container {
   background: transparent !important;
@@ -1272,7 +1421,7 @@ nav.nav-container {
   padding: 6px 14px;
   border-radius: 999px;
   background: rgba(8, 10, 14, 0.72);
-  border: 1px solid rgba(230, 194, 140, 0.38);
+  border: 1px solid rgba(86, 212, 228, 0.38);
   color: var(--cove-gold);
   font-size: 11px;
   font-weight: 600;
@@ -1453,7 +1602,7 @@ nav.nav-container {
 .cove-booking-confirm {
   display: none;
   background: #0d1117;
-  border: 1px solid rgba(200, 147, 88, 0.55);
+  border: 1px solid rgba(43, 174, 192, 0.55);
   border-radius: 18px;
   padding: 22px;
   color: #fff;
@@ -1520,7 +1669,7 @@ nav.nav-container {
   display: inline-block;
   width: 28px;
   height: 1px;
-  background: rgba(230, 194, 140, 0.48);
+  background: rgba(86, 212, 228, 0.48);
 }
 .cove-section-title {
   font-family: 'Poppins', sans-serif;
@@ -1587,7 +1736,7 @@ nav.nav-container {
   max-height: 88vh;
   overflow-y: auto;
   background: #0d1015;
-  border: 1px solid rgba(230, 194, 140, 0.32);
+  border: 1px solid rgba(86, 212, 228, 0.32);
   border-radius: 24px;
   padding: 24px 26px;
   color: #fff;
@@ -1737,7 +1886,7 @@ nav.nav-container {
   font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
   text-decoration: none; border-radius: 6px; transition: border-color 0.2s ease, background 0.2s ease;
 }
-.cove-map-btn-secondary:hover { border-color: var(--cove-gold); background: rgba(230, 194, 140, 0.08); }
+.cove-map-btn-secondary:hover { border-color: var(--cove-gold); background: rgba(86, 212, 228, 0.08); }
 .cove-minimap-frame-box { position: relative; min-height: 410px; background: #050709; }
 .cove-map-link { display: block; position: relative; width: 100%; height: 100%; min-height: 410px; text-decoration: none; }
 .cove-map-svg { width: 100%; height: 100%; display: block; }
@@ -1755,7 +1904,7 @@ nav.nav-container {
 .cove-map-coords {
   position: absolute; bottom: 16px; left: 16px;
   padding: 7px 14px; border-radius: 8px;
-  background: rgba(5, 7, 10, 0.86); border: 1px solid rgba(230, 194, 140, 0.38);
+  background: rgba(5, 7, 10, 0.86); border: 1px solid rgba(86, 212, 228, 0.38);
   color: rgba(255, 255, 255, 0.88); font-size: 12px; font-family: 'Poppins', sans-serif;
 }
 
@@ -1787,7 +1936,7 @@ nav.nav-container {
   border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 6px;
   color: #fff; text-decoration: none; transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
 }
-.cove-footer-sq:hover { border-color: var(--cove-gold); background: rgba(230, 194, 140, 0.12); transform: translateY(-2px); }
+.cove-footer-sq:hover { border-color: var(--cove-gold); background: rgba(86, 212, 228, 0.12); transform: translateY(-2px); }
 .cove-footer-legal { display: flex; align-items: center; gap: 22px; font-size: 13.5px; }
 .cove-footer-legal a { color: rgba(255, 255, 255, 0.78); text-decoration: none; transition: color 0.2s ease; }
 .cove-footer-legal a:hover { color: var(--cove-gold); }
@@ -1811,7 +1960,7 @@ nav.nav-container {
   text-decoration: none;
   transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
 }
-.cove-dev-badge:hover { border-color: var(--cove-gold); background: rgba(230, 194, 140, 0.08); transform: translateY(-1px); }
+.cove-dev-badge:hover { border-color: var(--cove-gold); background: rgba(86, 212, 228, 0.08); transform: translateY(-1px); }
 .cove-dev-badge img { height: 22px; width: auto; display: block; }
 </style>
 
@@ -1853,7 +2002,7 @@ nav.nav-container {
   <div id="cove-pill-nav-wrap" class="cove-pill-nav-wrap">
   <nav class="cove-pill-nav" aria-label="Cove Cebu Cafe Primary Navigation">
     <a href="./index.html" class="cove-pill-brand" aria-label="Cove Cebu Cafe Home">
-      <img src="./assets/images/cove/logo-cove-cafe.png?v=oak2" loading="eager" alt="Cove Cebu Cafe">
+      <img src="./assets/images/cove/cove-chef-hat.png?v=mint1" loading="eager" alt="Cove Cebu Cafe by Chef Reeves">
     </a>
     <div class="cove-pill-links">
       <a href="./index.html" class="cove-pill-link">Home</a>
@@ -1884,7 +2033,7 @@ nav.nav-container {
   <a href="./reserve.html">Book Catering &rarr;</a>
 </div>
   <main class="cat-page-wrap">
-    <div style="margin-bottom:14px;"><a href="./menu.html" style="color:#e6c28c;text-decoration:none;font-size:13px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;">&larr; Back to Menu Categories</a></div>
+    <div style="margin-bottom:14px;"><a href="./menu.html" style="color:#56d4e4;text-decoration:none;font-size:13px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;">&larr; Back to Menu Categories</a></div>
     <div class="cat-switcher-bar" role="tablist" aria-label="Menu Categories">
       <button type="button" class="cat-tab-btn" data-cat="mains" role="tab">Mains</button>
       <button type="button" class="cat-tab-btn" data-cat="sides" role="tab">Sides</button>

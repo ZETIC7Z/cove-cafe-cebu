@@ -1,4 +1,4 @@
-/* Cove Cebu Cafe Motion Engine — GSAP 3D Wooden Logo Scatter + Three.js Curved Carousels */
+﻿/* Cove Cebu Cafe Motion Engine — GSAP 3D Wooden Logo Scatter + Three.js Curved Carousels */
 (function () {
   'use strict';
 
@@ -185,10 +185,10 @@
     const ctx = canvas.getContext('2d');
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    // Location/Badge eyebrow
+    // Location/Badge eyebrow (Official Cove Mint-Blue)
     if (subtitle) {
       ctx.font = '600 22px "Poppins", -apple-system, BlinkMacSystemFont, sans-serif';
-      ctx.fillStyle = '#e8c28a';
+      ctx.fillStyle = '#56d4e4';
       ctx.shadowColor = 'rgba(0, 0, 0, 0.9)';
       ctx.shadowBlur = 10;
       ctx.fillText(String(subtitle).toUpperCase(), 38, canvas.height - 132);

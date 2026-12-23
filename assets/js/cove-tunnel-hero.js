@@ -1,4 +1,4 @@
-/* ============================================================================
+﻿/* ============================================================================
    Cove Cebu Cafe — Master Motion & Production Engine
    1. Full-Site Right-Edge Precision Scroll Ruler (110 Gaussian Ticks)
    2. Global Anti-Copy & No-Highlight Protection (Form Inputs Preserved)
@@ -75,7 +75,10 @@
       '.cove-minimap-details',
       '.cove-minimap-actions',
       '.cove-award-book-slot',
-      '.reserve-2-text p',
+      '.cove-promo-eyebrow',
+      '.cove-promo-headline',
+      '.cove-promo-desc',
+      '.cove-promo-cta',
       '.cove-blog-card',
     ];
 
@@ -84,7 +87,7 @@
 
     nodes.forEach((el, idx) => {
       el.classList.add('cove-reveal');
-      el.style.transitionDelay = ((idx % 4) * 0.065).toFixed(3) + 's';
+      el.style.transitionDelay = ((idx % 4) * 0.14).toFixed(2) + 's';
     });
 
     if (!('IntersectionObserver' in window)) {
@@ -100,7 +103,7 @@
           }
         });
       },
-      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+      { threshold: 0.16, rootMargin: '0px 0px -55px 0px' }
     );
     nodes.forEach((el) => io.observe(el));
   }
@@ -312,28 +315,32 @@
     const portalLogo = document.getElementById('cove-portal-center-logo');
     if (!curtain || !portalLogo) return;
 
-    const pC = portalLogo.querySelector('.cove-intro-c');
-    const pWheel = portalLogo.querySelector('.cove-intro-wheel');
-    const pV = portalLogo.querySelector('.cove-intro-v');
-    const pE = portalLogo.querySelector('.cove-intro-e');
+    const ringImg = document.getElementById('cove-mint-ring-img');
+    const discImg = document.getElementById('cove-mint-disc-img');
     const pKicker = portalLogo.querySelector('.cove-portal-kicker');
     const hasGsap = typeof window.gsap !== 'undefined';
 
-    // Elevate logo cleanly above the pitch-black preloader curtain so it never jumps when curtain fades!
     portalLogo.classList.add('is-intro-stage');
 
-    if (hasGsap && pC && pWheel && pV && pE) {
+    if (hasGsap && ringImg && discImg) {
       const tl = window.gsap.timeline({ defaults: { ease: 'power3.out' } });
-      tl.fromTo(pC, { x: '-26vw', opacity: 0, scale: 0.82 }, { x: 0, opacity: 1, scale: 1, duration: 1.05 }, 0.08)
-        .fromTo(pWheel, { y: '-14vh', opacity: 0, scale: 0.55 }, { y: 0, opacity: 1, scale: 1, duration: 1.1, ease: 'back.out(1.25)' }, 0.14)
-        .fromTo(pV, { x: '20vw', opacity: 0, scale: 0.82 }, { x: 0, opacity: 1, scale: 1, duration: 1.05 }, 0.12)
-        .fromTo(pE, { x: '30vw', opacity: 0, scale: 0.82 }, { x: 0, opacity: 1, scale: 1, duration: 1.08 }, 0.16);
+      tl.fromTo(
+        ringImg,
+        { scale: 0.42, opacity: 0, rotation: -140 },
+        { scale: 1, opacity: 1, rotation: 0, duration: 1.15, ease: 'back.out(1.2)' },
+        0.08
+      ).fromTo(
+        discImg,
+        { scale: 0.65, opacity: 0 },
+        { scale: 1, opacity: 1, duration: 1.0, ease: 'power3.out' },
+        0.22
+      );
       if (pKicker) {
-        tl.fromTo(pKicker, { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7 }, 0.72);
+        tl.fromTo(pKicker, { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.85 }, 0.68);
       }
     }
 
-    const minDisplayMs = new Promise((res) => setTimeout(res, 1180));
+    const minDisplayMs = new Promise((res) => setTimeout(res, 1220));
     const maxTimeoutMs = new Promise((res) => setTimeout(res, 2400));
 
     Promise.race([Promise.all([minDisplayMs, onReadyPromise]), maxTimeoutMs]).then(() => {
@@ -639,7 +646,8 @@
     const splitPanel = document.getElementById('cove-tunnel-split');
     const blackVeil = document.getElementById('cove-hero-black-veil');
     const navWrap = document.getElementById('cove-pill-nav-wrap');
-    const wheelImg = document.getElementById('cove-portal-wheel-img');
+    const ringImg = document.getElementById('cove-mint-ring-img');
+    const detentHint = document.getElementById('cove-split-detent-hint');
 
     const totalCards = 32;
     const width = host.clientWidth || window.innerWidth;
@@ -804,22 +812,56 @@
     let smoothP = 0;
     let lastScrollY = window.scrollY;
     let scrolledUpBelowHero = false;
+    let phase3DetentTriggered = false;
+    let detentLockedUntil = 0;
+    let detentLockScrollY = 0;
     const startTime = performance.now();
 
+    // Gentle one-shot scroll-brake detent when first arriving at Phase 3 ("Begin with the best bites" + Book Catering)
+    // Absorbs continuous fast scroll momentum so users naturally stop here; the next scroll continues smoothly below!
+    window.addEventListener(
+      'wheel',
+      (e) => {
+        if (performance.now() < detentLockedUntil && e.deltaY > 0) {
+          e.preventDefault();
+          window.scrollTo({ top: detentLockScrollY, behavior: 'auto' });
+        }
+      },
+      { passive: false }
+    );
+
+    let lastNow = performance.now();
     function animate(now) {
       requestAnimationFrame(animate);
+      const dtFrames = Math.min(Math.max((now - lastNow) / 16.667, 0.2), 6);
+      lastNow = now;
       const elapsed = (now - startTime) * 0.001;
 
       const rect = track.getBoundingClientRect();
       const vh = Math.max(window.innerHeight, 1);
       const scrollable = Math.max(track.offsetHeight - vh, 1);
       const rawP = clamp(-rect.top / scrollable, 0, 1);
-      smoothP += (rawP - smoothP) * 0.09;
+      smoothP += (rawP - smoothP) * (1 - Math.pow(1 - 0.085, dtFrames));
       const scrollVel = Math.abs(rawP - smoothP);
 
       const curY = window.scrollY;
+      const scrollingDown = curY > lastScrollY + 2;
       if (curY < lastScrollY - 2) scrolledUpBelowHero = true;
-      else if (curY > lastScrollY + 4) scrolledUpBelowHero = false;
+      else if (scrollingDown) scrolledUpBelowHero = false;
+
+      // Trigger one-shot detent pause at Phase 3 sweet spot (~80%) when scrolling down
+      if (rawP < 0.64) {
+        phase3DetentTriggered = false;
+      } else if (!phase3DetentTriggered && scrollingDown && rawP >= 0.79 && rawP <= 0.89) {
+        phase3DetentTriggered = true;
+        detentLockScrollY = Math.round(track.offsetTop + scrollable * 0.815);
+        detentLockedUntil = now + 680;
+        window.scrollTo({ top: detentLockScrollY, behavior: 'auto' });
+      }
+      if (detentHint) {
+        detentHint.classList.toggle('is-active', smoothP >= 0.77 && smoothP <= 0.89);
+      }
+
       lastScrollY = curY;
 
       // 1. Floating Pill Nav Scroll Behavior
@@ -856,27 +898,27 @@
         portalLogo.style.transform = 'translate(-50%, -50%) scale(' + syncScale.toFixed(4) + ')';
         portalLogo.style.filter = cardFoldSync > 0.02 ? 'blur(' + syncBlur + 'px)' : 'none';
       }
-      if (wheelImg) {
-        const wheelDeg = (elapsed * 18 + smoothP * 760) % 360;
-        wheelImg.style.transform = 'rotate(' + wheelDeg.toFixed(2) + 'deg)';
+      if (ringImg && !portalLogo.classList.contains('is-intro-stage')) {
+        const ringDeg = (elapsed * 16 + smoothP * 760) % 360;
+        ringImg.style.transform = 'rotate(' + ringDeg.toFixed(2) + 'deg)';
       }
 
-      // 3. Void Darkness & Phase 3 Split Panel
+      // 3. Void Darkness & Phase 3 Split Panel (generous dwell window 0.73 -> 0.90)
       if (voidEl) {
         const vIn = smoothstep(0.1, 0.25, smoothP);
-        const vOut = 1 - smoothstep(0.72, 0.85, smoothP);
+        const vOut = 1 - smoothstep(0.71, 0.82, smoothP);
         voidEl.style.opacity = (vIn * vOut).toFixed(3);
       }
       if (splitPanel) {
-        const sAlpha = smoothstep(0.74, 0.84, smoothP);
+        const sAlpha = smoothstep(0.72, 0.80, smoothP);
         splitPanel.style.opacity = sAlpha.toFixed(3);
         splitPanel.style.pointerEvents = sAlpha > 0.5 ? 'auto' : 'none';
-        splitPanel.classList.toggle('is-revealed', smoothP >= 0.78);
+        splitPanel.classList.toggle('is-revealed', smoothP >= 0.75);
       }
 
-      // 4. Smooth Scroll-Scrubbed Black Curtain Covering Top Page into What We Do
+      // 4. Smooth Scroll-Scrubbed Black Curtain Covering Top Page into What We Do (0.90 -> 0.995)
       if (blackVeil) {
-        const veilProgress = smoothstep(0.87, 0.995, smoothP);
+        const veilProgress = smoothstep(0.90, 0.995, smoothP);
         blackVeil.style.opacity = veilProgress.toFixed(3);
       }
 
