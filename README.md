@@ -2,7 +2,7 @@
 
 > **Eat Differently with Cove Cebu Cafe** — Gourmet homecooked dishes, 2026 Bento Box meals, party food trays, and full-service event catering in Punta Princesa, Cebu City.
 
-🌐 **Live Production Preview:** *(Deploying to Vercel...)*
+🌐 **Live Production Preview:** [https://cove-cafe-cebu.vercel.app](https://cove-cafe-cebu.vercel.app)
 
 ---
 
